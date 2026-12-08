@@ -1,7 +1,7 @@
 /* Reference art, kept as 2D. Jackie uses clipped, jointed image parts;
    the warrior uses a cloth deformation on the supplied rendered illustration. */
 (()=>{
-const paths={mask:'assets/longshu/general-cutout.png',jackie:'assets/characters/jackie-rough.png'};
+const paths={mask:'assets/longshu/general-cutout.webp',jackie:'assets/characters/jackie-rough.webp'};
 class Fighter{
  constructor(canvas,kind){if(kind==='mask'&&window.MiniGeneral)return new MiniGeneral.Fighter(canvas,'mask');this.canvas=canvas;this.ctx=canvas.getContext('2d');this.kind=kind;this.mask=0;this.image=new Image();this.image.onload=()=>this.draw('idle',0,0,0);this.image.src=window.__portfolioAssets?.[paths[kind]]||paths[kind];}
  draw(action='idle',phase=0,time=0,yaw=0){const c=this.ctx,I=this.image,W=this.canvas.width,H=this.canvas.height;if(!I.complete||!I.naturalWidth)return;c.clearRect(0,0,W,H);const beat=Math.sin(Math.PI*Math.max(0,Math.min(1,phase))),scale=Math.min(W/I.width,H/I.height)*.96;c.save();c.translate(W/2,H*.5);c.scale(scale,scale);c.translate(-I.width/2,-I.height/2);

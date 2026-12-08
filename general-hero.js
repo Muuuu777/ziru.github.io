@@ -4,7 +4,7 @@
  const canvas=document.querySelector('#general-portrait');if(!canvas)return;try{
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'),button=document.querySelector('#general-wind'),wrap=canvas.closest('.general-art');
  let wind=!reduced.matches,visible=true,frame=0,time=0,last=0,strength=.18,target=.18,direction=.4,dirTarget=.4,mouseY=.6,lastX=null;
- const imagePath='assets/longshu/general-cutout.png',renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});renderer.setPixelRatio(1);renderer.setSize(canvas.width,canvas.height,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
+ const imagePath='assets/longshu/general-cutout.webp',renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});renderer.setPixelRatio(1);renderer.setSize(canvas.width,canvas.height,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
  const scene=new THREE.Scene(),camera=new THREE.OrthographicCamera(-.55,.55,.825,-.825,.1,10);camera.position.z=2;
  const geo=new THREE.PlaneGeometry(1,1.5,64,112),original=geo.attributes.position.array.slice(),weights=[];
  const cape=[[527,349],[633,440],[781,591],[1000,840],[1019,1103],[783,1258],[621,1092],[577,861],[567,615]],robe=[[284,527],[472,482],[598,731],[711,1094],[797,1237],[412,1160],[279,954]],leftRobe=[[247,662],[362,591],[383,897],[222,1106],[91,1082],[162,908]];
@@ -23,5 +23,5 @@
  window.addEventListener('pointerout',e=>{if(!e.relatedTarget){target=.18;lastX=null;}},{passive:true});
  new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible){last=performance.now();kick();}else{cancelAnimationFrame(frame);frame=0;}}).observe(wrap);
  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0;}else kick();});kick();
-}catch(error){const image=document.createElement('img'),path='assets/longshu/general-cutout.png';image.src=window.__portfolioAssets?.[path]||path;image.alt='川剧面具将军立绘';image.style.cssText='width:100%;height:auto;display:block';canvas.replaceWith(image);document.querySelector('#general-wind')?.setAttribute('hidden','');}
+}catch(error){const image=document.createElement('img'),path='assets/longshu/general-cutout.webp';image.src=window.__portfolioAssets?.[path]||path;image.alt='川剧面具将军立绘';image.style.cssText='width:100%;height:auto;display:block';canvas.replaceWith(image);document.querySelector('#general-wind')?.setAttribute('hidden','');}
 })();

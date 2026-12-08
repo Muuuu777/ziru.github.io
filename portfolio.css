@@ -591,3 +591,36 @@ body[data-project=longshu] main.longshu-flow>button.image-expand{width:calc(90% 
   .home .hero-scale>.reference-scene>.game-stage{top:calc(245px + 78vw)!important;bottom:auto;height:170px;left:5%;width:90%}
   .home .hero-scale>.reference-scene .reference-scroll{top:auto!important;bottom:10px;left:22px}
 }
+
+/* 首页作品封面：时间 */
+.work-image .work-date{position:absolute;left:24px;bottom:22px;z-index:4;font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;color:#242328;background:#ffffffe0;padding:8px 11px;border-radius:999px;box-shadow:0 4px 12px rgba(20,20,40,.08)}
+.dianzai-media .work-date{bottom:auto;top:22px;left:auto;right:24px}
+@media(max-width:600px){.work-image .work-date{left:12px;bottom:12px;font-size:10px;padding:6px 9px}.dianzai-media .work-date{left:12px;top:auto;bottom:12px;right:auto}}
+
+@media(max-width:800px){.dianzai-media .dz-bubble.bot b{white-space:normal}}
+
+@media(max-width:800px){.dianzai-media .dz-bubble.bot{right:calc(100% - 18px);bottom:7%;width:150px}}
+
+@media(max-width:800px){.dianzai-media .dz-bubble.bot b{flex:0 1 auto;min-width:0;line-height:1.35}}
+
+/* 区块标题：时间右对齐 */
+.section-head h2{display:flex;align-items:baseline;gap:24px}
+.section-head h2 .head-date{flex:none;font:600 14px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;color:#242328;background:#ffffffe0;padding:9px 14px;border-radius:999px;border:1px solid #00000012;white-space:nowrap}
+@media(max-width:600px){.section-head h2{flex-wrap:wrap;gap:10px}.section-head h2 .head-date{font-size:11px;padding:7px 11px}}
+
+.section-head:not(:has(>p))>div{flex:1;min-width:0}
+
+.section-head h2 .head-date{margin-left:auto}
+
+/* 区块标题：时间改为普通文字 */
+.section-head h2{display:flex;align-items:baseline;gap:0}
+.section-head h2>span:not(.head-date){margin-right:0}
+.section-head h2 .head-date{margin-left:auto;font:inherit;font-weight:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;font-size:.4em;line-height:1;white-space:nowrap}
+
+.section-head h2>span:not(.head-date){margin-left:0}
+
+@media(max-width:600px){.section-head h2 .head-date{margin-top:8px;font-size:.42em}}
+
+/* 区块标题时间：字距放松、颜色与标题后半句一致 */
+.section-head h2 .head-date{letter-spacing:.02em;color:var(--purple);font-variant-numeric:tabular-nums}
+.section-head h2 .head-date{font-size:.42em}

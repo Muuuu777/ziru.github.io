@@ -15,7 +15,8 @@ const backToTop=document.createElement('a');backToTop.className='back-to-top';ba
     'snowbar.html': '#c8e3ee',
     'perfect-fit.html': '#e5dbed',
     'longshu.html': '#ffc7b6',
-    'xingzhi.html': '#d4f0d9'
+    'xingzhi.html': '#d4f0d9',
+    'dianzai.html': '#fff3d6'
   };
   let leaving = false;
   let navigationTimer;
@@ -34,7 +35,7 @@ const backToTop=document.createElement('a');backToTop.className='back-to-top';ba
     const url = new URL(link.href, location.href);
     if (url.origin !== location.origin ||
         (url.pathname === location.pathname && url.hash) ||
-        !/(?:index|snowbar|perfect-fit|longshu|xingzhi|figma1)\.html$/.test(url.pathname)) return;
+        !/(?:index|snowbar|perfect-fit|longshu|xingzhi|dianzai|figma1)\.html$/.test(url.pathname)) return;
     if (leaving) {
       event.preventDefault();
       return;

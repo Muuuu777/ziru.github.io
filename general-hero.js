@@ -18,7 +18,7 @@
  const flutter=(Math.sin(time*2.1+down*7+x*4)*.014+direction*.015)*f*gust,lift=(.012+Math.sin(time*1.7+down*6)*.008)*f*gust;
  p.setXYZ(i,x+flutter,y+lift,Math.sin(time*1.5+down*4)*.008*f*gust);}p.needsUpdate=true;renderer.render(scene,camera);if(wind)frame=requestAnimationFrame(draw);}
  function kick(){if(!frame&&visible&&!document.hidden)frame=requestAnimationFrame(draw);}
- function label(){button.setAttribute('aria-pressed',String(wind));button.textContent=wind?'移近衣袂，掀起微风':'风停了 · 点击开启';}label();button.title='鼠标靠近披风与衣摆可以让衣服飘起，点击暂停动画。';button.addEventListener('click',()=>{wind=!wind;last=performance.now();label();kick();});
+ function label(){if(!button)return;button.setAttribute('aria-pressed',String(wind));button.textContent=wind?'移近衣袂，掀起微风':'风停了 · 点击开启';}label();if(button){button.title='';button.addEventListener('click',()=>{wind=!wind;last=performance.now();label();kick();});}
  window.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect(),near=e.clientX<Math.min(r.right+35,innerWidth*.4)&&e.clientY>r.top&&e.clientY<r.bottom;target=near?1.9:.18;mouseY=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));if(near){const dx=lastX===null?0:e.clientX-lastX;dirTarget=Math.max(-1,Math.min(1,dx*.2+(e.clientX-r.left)/r.width-.3));}else dirTarget=.4;lastX=e.clientX;kick();},{passive:true});
  window.addEventListener('pointerout',e=>{if(!e.relatedTarget){target=.18;lastX=null;}},{passive:true});
  new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible){last=performance.now();kick();}else{cancelAnimationFrame(frame);frame=0;}}).observe(wrap);

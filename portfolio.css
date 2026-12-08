@@ -580,3 +580,14 @@ body[data-project=longshu] main.longshu-flow>button.image-expand{width:calc(90% 
 
 .about-portrait-layout h2{display:flex;align-items:baseline;gap:.35em;flex-wrap:wrap}
 .about-portrait-layout h2>span{letter-spacing:-.04em}
+
+/* 首页 hero 手机版：文字在上、封面在下，不再互相压盖 */
+@media(max-width:600px){
+  .home .hero-scale>.reference-scene{height:clamp(880px,calc(500px + 100vw),960px)!important}
+  .home .hero-scale>.reference-scene .reference-topline{top:88px}
+  .home .hero-scale>.reference-scene .reference-copy{top:116px;left:22px;width:calc(100% - 44px);max-width:350px}
+  .home .hero-scale>.reference-scene .hero-art>.reference-art{position:absolute;top:296px;left:0;width:100%;max-width:none}
+  .home .hero-scale>.reference-scene .reference-caption,.home .hero-scale>.reference-scene .reference-footnote{display:none}
+  .home .hero-scale>.reference-scene>.game-stage{top:calc(245px + 78vw)!important;bottom:auto;height:170px;left:5%;width:90%}
+  .home .hero-scale>.reference-scene .reference-scroll{top:auto!important;bottom:10px;left:22px}
+}
